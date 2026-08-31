@@ -1,0 +1,825 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    background: #f7f7f5;
+    color: #181818;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+section {
+    scroll-margin-top: 85px;
+}
+
+
+.bagian-about,
+.bagian-experience,
+.bagian-project,
+.bagian-education,
+.bagian-certificates,
+.bagian-contact {
+    padding: 110px 8%;
+}
+
+.bagian-about-1,
+.bagian-experience-1,
+.bagian-project-1,
+.bagian-education-1,
+.bagian-certificates-1,
+.bagian-contact-1 {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.about-judul,
+.experience-judul,
+.project-judul,
+.education-judul,
+.certificates-judul,
+.contact-judul {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+    margin-bottom: 60px;
+}
+
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(247, 247, 245, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 6%;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+}
+
+.navbar a {
+    position: relative;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #575757;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 1.5px;
+    background: #181818;
+    transition: width 0.25s ease;
+}
+
+.navbar a:hover {
+    color: #181818;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+.bagian-home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 140px 8% 80px;
+    background: #f7f7f5;
+}
+
+.bagian-home-1 {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.home-judul {
+    max-width: 900px;
+    font-size: clamp(3.8rem, 9.5vw, 7.5rem);
+    line-height: 0.94;
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    color: #151515;
+    margin-bottom: 28px;
+}
+
+.home-paragraf {
+    max-width: 520px;
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    color: #666666;
+    margin-bottom: 34px;
+}
+
+.home-sosmed {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 38px;
+}
+
+.home-sosmed a {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #d6d6d2;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.home-sosmed img {
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+}
+
+.home-sosmed a:hover {
+    background: #181818;
+    border-color: #181818;
+    transform: translateY(-3px);
+}
+
+.home-sosmed a:hover img {
+    filter: brightness(0) invert(1);
+}
+
+.home-cv {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    height: 48px;
+    padding: 0 26px;
+    background: #181818;
+    color: #ffffff;
+    border: 1px solid #181818;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: all 0.25s ease;
+}
+
+.home-cv:hover {
+    background: #5aa1ed;
+    border-color: #5aa1ed;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(90, 161, 237, 0.3);
+}
+
+.bagian-about {
+    background: #ffffff;
+}
+
+.bagian-about-1 {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.8fr) minmax(300px, 1.2fr);
+    column-gap: 80px;
+    align-items: start;
+}
+
+.about-judul {
+    grid-column: 1 / -1;
+}
+
+.about-img {
+    grid-column: 1;
+    grid-row: 2 / span 4;
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.about-paragraf {
+    grid-column: 2;
+    max-width: 620px;
+    font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+    line-height: 1.85;
+    color: #444444;
+    margin-bottom: 45px;
+}
+
+.about-sub-judul {
+    grid-column: 2;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888888;
+    margin-bottom: 18px;
+}
+
+.about-skill {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.about-skill p {
+    padding: 10px 18px;
+    border: 1px solid #e0e0dc;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #333333;
+    background: #fafaf9;
+    transition: all 0.2s ease;
+}
+
+.about-skill p:hover {
+    background: #181818;
+    color: #ffffff;
+    border-color: #181818;
+    transform: translateY(-2px);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+.about-paragraf {
+    grid-column: 2;
+    max-width: 620px;
+    font-family: 'Plus Jakarta Sans', -apple-system, 'Times New Roman', Times, serif;
+    font-size: clamp(1.05rem, 1.8vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1.9;
+    letter-spacing: 0.01em;
+    color: #383838;
+    margin-bottom: 45px;
+}
+
+.about-paragraf strong {
+    font-weight: 600;
+    color: #111111;
+}
+
+
+.bagian-experience {
+    background: #181818;
+    color: #ffffff;
+}
+
+.bagian-experience .experience-judul {
+    color: #ffffff;
+}
+
+.experience-item {
+    display: grid;
+    grid-template-columns: 1fr 0.7fr 1.7fr;
+    gap: 40px;
+    padding: 32px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    transition: padding-left 0.25s ease, background-color 0.25s ease;
+}
+
+.experience-item:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.experience-item:hover {
+    padding-left: 12px;
+}
+
+.experience-item h3 {
+    font-size: 1.22rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.experience-item p {
+    color: #a0a0a0;
+    font-size: 0.95rem;
+}
+
+.experience-item p:last-child {
+    line-height: 1.7;
+}
+
+
+.bagian-project {
+    background: #f7f7f5;
+}
+
+.project-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.project-item {
+    background: #ffffff;
+    border: 1px solid #e5e5e0;
+    border-radius: 8px;
+    overflow: hidden;
+    width: 340px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    text-align: left;
+}
+
+.project-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+    border-color: #d0d0cb;
+}
+
+.project-img {
+    width: 100%;
+    height: 215px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    border-bottom: 1px solid #ecece8;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.project-item:hover .project-img {
+    transform: scale(1.02);
+}
+
+.project-deskripsi {
+    padding: 24px;
+}
+
+.project-deskripsi h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #181818;
+}
+
+.project-deskripsi p {
+    font-size: 0.9rem;
+    color: #666666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.project-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 20px;
+    background: #181818;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.project-btn:hover {
+    background: #5aa1ed;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(90, 161, 237, 0.3);
+}
+
+.bagian-education {
+    background: #ffffff;
+}
+
+.education-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.5fr 0.7fr 0.7fr;
+    gap: 40px;
+    align-items: center;
+    padding: 30px 0;
+    border-top: 1px solid #e0e0dc;
+    transition: padding-left 0.25s ease;
+}
+
+.education-item:last-child {
+    border-bottom: 1px solid #e0e0dc;
+}
+
+.education-item:hover {
+    padding-left: 10px;
+}
+
+.education-item h3 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #181818;
+}
+
+.education-item p {
+    color: #777777;
+    font-size: 0.93rem;
+}
+
+.bagian-certificates {
+    background: #f7f7f5;
+}
+
+.certificates-galeri {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    padding: 10px 4px 30px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+
+.certificate-item {
+    flex: 0 0 350px;
+    scroll-snap-align: start;
+    background: #ffffff;
+    border: 1px solid #e5e5e0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+}
+
+.certificate-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    border-color: #d0d0cb;
+}
+
+.certificate-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.certificate-item:hover .certificate-img {
+    transform: scale(1.03);
+}
+
+
+.certificates-galeri::-webkit-scrollbar {
+    height: 6px;
+}
+
+.certificates-galeri::-webkit-scrollbar-track {
+    background: #e8e8e4;
+    border-radius: 10px;
+}
+
+.certificates-galeri::-webkit-scrollbar-thumb {
+    background: #181818;
+    border-radius: 10px;
+}
+
+.certificates-galeri::-webkit-scrollbar-thumb:hover {
+    background: #5aa1ed;
+}
+
+
+.bagian-contact {
+    background: #ffffff;
+    padding-top: 120px;
+    padding-bottom: 120px;
+}
+
+.contact-judul {
+    text-transform: capitalize;
+}
+
+.contact-isi {
+    display: flex;
+    gap: 16px;
+}
+
+.contact-isi a {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #d9d9d5;
+    border-radius: 6px;
+    background: #fafafa;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.contact-isi a:hover {
+    transform: translateY(-4px);
+    border-color: #181818;
+    background: #181818;
+}
+
+.contact-isi img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    transition: filter 0.25s ease;
+}
+
+.contact-isi a:hover img {
+    filter: brightness(0) invert(1);
+}
+
+.footer {
+    text-align: center;
+    padding: 35px 20px;
+    background: #181818;
+    color: #888888;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+}
+
+.modal-preview {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(12, 12, 12, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding-top: 60px;
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 80vh;
+    border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    animation: zoomModal 0.3s ease-out;
+}
+
+@keyframes zoomModal {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-caption {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #e0e0e0;
+    padding: 16px 0;
+    font-size: 0.95rem;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #ffffff;
+    font-size: 38px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-close:hover {
+    color: #5aa1ed;
+    transform: scale(1.1);
+}
+
+
+::selection {
+    background: #181818;
+    color: #ffffff;
+}
+
+a:focus-visible {
+    outline: 2px solid #181818;
+    outline-offset: 5px;
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        justify-content: center;
+        overflow-x: auto;
+    }
+
+    .navbar ul {
+        gap: 24px;
+    }
+
+    .bagian-about-1 {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 45px;
+    }
+
+    .experience-item {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 30px;
+    }
+
+    .experience-item p:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .certificate-item {
+        flex: 0 0 300px;
+    }
+}
+
+
+
+@media (max-width: 700px) {
+    .bagian-about,
+    .bagian-experience,
+    .bagian-project,
+    .bagian-education,
+    .bagian-certificates,
+    .bagian-contact {
+        padding: 80px 6%;
+    }
+
+    .navbar {
+        height: 64px;
+        justify-content: flex-start;
+        padding: 0 6%;
+    }
+
+    .navbar ul {
+        gap: 20px;
+        min-width: max-content;
+    }
+
+    .navbar a {
+        font-size: 0.72rem;
+    }
+
+    .bagian-home {
+        min-height: 90vh;
+        padding: 130px 6% 70px;
+    }
+
+    .home-judul {
+        font-size: clamp(3.6rem, 16vw, 5.5rem);
+    }
+
+    .bagian-about-1 {
+        display: block;
+    }
+
+    .about-judul,
+    .experience-judul,
+    .project-judul,
+    .education-judul,
+    .certificates-judul,
+    .contact-judul {
+        margin-bottom: 40px;
+    }
+
+    .about-img {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 35px;
+    }
+
+    .about-paragraf {
+        font-size: 1.05rem;
+        margin-bottom: 40px;
+    }
+
+    .experience-item,
+    .education-item {
+        display: block;
+        padding: 25px 0;
+    }
+
+    .experience-item:hover,
+    .education-item:hover {
+        padding-left: 0;
+    }
+
+    .experience-item h3,
+    .education-item h3 {
+        margin-bottom: 7px;
+    }
+
+    .experience-item p,
+    .education-item p {
+        margin-bottom: 5px;
+    }
+
+    .experience-item p:last-child {
+        margin-top: 14px;
+        margin-bottom: 0;
+    }
+
+    .certificate-item {
+        flex: 0 0 280px;
+    }
+
+    .certificate-img {
+        height: 190px;
+    }
+
+    .modal-preview {
+        padding-top: 90px;
+    }
+
+    .modal-content {
+        max-width: 95%;
+        max-height: 70vh;
+    }
+
+    .modal-close {
+        top: 20px;
+        right: 25px;
+    }
+}
+
+
+@media (max-width: 420px) {
+    .home-judul {
+        font-size: 3.4rem;
+    }
+
+    .home-paragraf {
+        font-size: 0.95rem;
+    }
+
+    .about-judul,
+    .experience-judul,
+    .project-judul,
+    .education-judul,
+    .certificates-judul,
+    .contact-judul {
+        font-size: 2.2rem;
+    }
+
+    .certificate-item {
+        flex: 0 0 250px;
+    }
+}
